@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Broders · 3 gorras por $120.000</title>
-<meta name="description" content="Gorras contramarcadas con bordados de primera. 3 por $120.000, envíos a toda Colombia y pagas al recibir en tu casa.">
-<meta property="og:title" content="Broders · 3 gorras por $120.000">
+<title>Broders · 3 gorras por $99.000</title>
+<meta name="description" content="Gorras contramarcadas con bordados de primera. 3 por $99.000, envíos a toda Colombia y pagas al recibir en tu casa.">
+<meta property="og:title" content="Broders · 3 gorras por $99.000">
 <meta property="og:description" content="Contramarcadas, etiquetas y bordados de primera. Pagas al recibir en tu casa.">
 <meta property="og:image" content="https://urxbxwkyogpgadstyoub.supabase.co/storage/v1/object/public/gorras/cat/L4-g05__repisa.jpg">
 <meta name="theme-color" content="#0f1f3d">
@@ -90,7 +90,7 @@ footer{background:var(--marino);color:rgba(243,234,216,.6);text-align:center;fon
  <div>
   <img src="b-inverso.svg" alt="Broders" style="height:56px;width:auto">
   <span class="pill">Promo de lanzamiento</span>
-  <h1 class="t">3 gorras<br>por <span>$120.000</span></h1>
+  <h1 class="t">3 gorras<br>por <span>$99.000</span></h1>
   <p class="sub">Contramarcadas, con etiquetas y bordados de primera. Te llegan a la casa y pagas al recibir.</p>
   <div class="ctas">
    <a class="btn wa" data-promo target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Quiero mis 3 gorras</a>
@@ -123,7 +123,7 @@ footer{background:var(--marino);color:rgba(243,234,216,.6);text-align:center;fon
 </div></section>
 
 <section class="cierre"><div class="w">
- <p class="t">Tres gorras, $120.000</p>
+ <p class="t">Tres gorras, $99.000</p>
  <p>Escríbenos, te ayudamos a escogerlas y te llegan a la casa.</p>
  <a class="btn" data-promo target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir por WhatsApp</a>
 </div></section>
@@ -138,7 +138,7 @@ const G=[{"n": "3xclothes 303 · Negra con cristales · Letras tribales", "c": "
 const cop=v=>new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(v);
 const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-document.querySelectorAll("[data-promo]").forEach(a=>a.href=wa("¡Hola Broders! Quiero la promo de 3 gorras por $120.000. ¿Me ayudas a escogerlas?"));
+document.querySelectorAll("[data-promo]").forEach(a=>a.href=wa("¡Hola Broders! Quiero la promo de 3 gorras por $99.000. ¿Me ayudas a escogerlas?"));
 let cat=new URLSearchParams(location.search).get("c");
 function chips(){const n=c=>G.filter(g=>g.c===c).length;
  document.getElementById("chips").innerHTML=`<button class="chip ${!cat?"on":""}" data-c="">Todas <i>${G.length}</i></button>`+CATS.map(c=>`<button class="chip ${cat===c?"on":""}" data-c="${esc(c)}">${esc(c)} <i>${n(c)}</i></button>`).join("");}
