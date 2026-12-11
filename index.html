@@ -81,6 +81,7 @@ footer{background:var(--marino);color:rgba(243,234,216,.6);text-align:center;fon
  .grid{grid-template-columns:repeat(4,1fr)}.pasos .row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
  .flot{display:none}.modal{align-items:center}.hoja{border-radius:24px}
 }
+.gal{position:relative;margin-top:12px}.gmain{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block;cursor:pointer}.ga{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--marino);font-size:30px;line-height:40px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}.ga.prev{left:10px}.ga.next{right:10px}.gcnt{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;font-weight:600;padding:4px 10px;border-radius:999px}.gth{display:flex;gap:8px;margin-top:8px}.gth img{width:64px;height:64px;object-fit:cover;border-radius:10px;opacity:.55;cursor:pointer;border:2px solid transparent}.gth img.on{opacity:1;border-color:var(--rojo)}
 </style>
 </head>
 <body>
@@ -150,12 +151,20 @@ document.getElementById("chips").onclick=e=>{const b=e.target.closest(".chip");i
 const modal=document.getElementById("modal");
 document.getElementById("grid").onclick=e=>{const b=e.target.closest(".g");if(!b)return;const g=G[+b.dataset.i];
  document.getElementById("hoja").innerHTML=`<button class="cerrar" aria-label="Cerrar">×</button><div style="clear:both"></div>
- <div class="fotos">${g.f.map(f=>`<img src="${esc(f)}" alt="${esc(g.n)}">`).join("")}</div>
+ <div class="gal"><img class="gmain" src="${esc(g.f[0])}" alt="${esc(g.n)}">${g.f.length>1?`<button class="ga prev" aria-label="Foto anterior">‹</button><button class="ga next" aria-label="Foto siguiente">›</button><span class="gcnt">1 / ${g.f.length}</span>`:""}</div>${g.f.length>1?`<div class="gth">${g.f.map((f,k)=>`<img src="${esc(f)}" data-k="${k}" class="${k?"":"on"}" alt="">`).join("")}</div>`:""}
  <h3>${esc(g.n)}</h3>${g.a?`<p class="an" style="color:var(--gris);text-decoration:line-through;margin-top:8px">${cop(g.a)}</p>`:""}<p class="pr">${cop(g.p)}</p>
  <p class="meta">Ref ${esc(g.r)}${g.q&&g.q<=5?` · ${g.q===1?"Queda 1":"Quedan "+g.q}`:""} · Pagas al recibir · Garantía de 4 meses</p>
  ${g.d?`<p class="meta" style="color:var(--tinta)">${esc(g.d)}</p>`:""}
  <a class="btn wa" target="_blank" rel="noopener" href="${wa(`¡Hola Broders! Quiero comprar esta gorra:\n🧢 ${g.n}\nRef: ${g.r} · ${cop(g.p)}`)}"><svg><use href="#wa"/></svg>Comprar por WhatsApp</a>`;
- modal.classList.add("on");document.body.style.overflow="hidden";};
+ GF=g.f;GK=0;modal.classList.add("on");document.body.style.overflow="hidden";};
+let GF=[],GK=0;
+function ver(k){if(!GF.length)return;GK=(k+GF.length)%GF.length;const h=document.getElementById("hoja");
+ h.querySelector(".gmain").src=GF[GK];const c=h.querySelector(".gcnt");if(c)c.textContent=(GK+1)+" / "+GF.length;
+ h.querySelectorAll(".gth img").forEach((t,i)=>t.classList.toggle("on",i===GK));}
+document.getElementById("hoja").addEventListener("click",e=>{const t=e.target;
+ if(t.closest(".ga.prev"))ver(GK-1);else if(t.closest(".ga.next"))ver(GK+1);else if(t.closest(".gth img"))ver(+t.dataset.k);else if(t.classList.contains("gmain"))ver(GK+1);});
+let tx=null;document.getElementById("hoja").addEventListener("touchstart",e=>{if(e.target.closest(".gal"))tx=e.touches[0].clientX;},{passive:true});
+document.getElementById("hoja").addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>40)ver(GK+(d<0?1:-1));});
 modal.onclick=e=>{if(e.target===modal||e.target.closest(".cerrar")){modal.classList.remove("on");document.body.style.overflow="";}};
 chips();grid();
 </script>
